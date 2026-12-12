@@ -1,0 +1,8 @@
+dataset,column,reason,test_accuracy,test_f1_macro
+ISOT-Drone,ts,identifier/time/leakage (dataset spec),1.0,1.0
+ISOT-Drone,average_duration,identifier/time/leakage (dataset spec),0.999961962723469,0.9999163528587512
+ISOT-Drone,min_duration,identifier/time/leakage (dataset spec),0.999961962723469,0.9999163528587512
+ISOT-Drone,max_duration,identifier/time/leakage (dataset spec),0.999961962723469,0.9999163528587512
+ISOT-Drone,flow_idle_time,identifier/time/leakage (dataset spec),0.5618486116394066,0.5600757876754923
+ISOT-Drone,sum_duration,identifier/time/leakage (dataset spec),0.43510840623811337,0.4120301668529316
+ISOT-Drone,flow_active_time,identifier/time/leakage (dataset spec),0.33594522632179535,0.2622778457789463

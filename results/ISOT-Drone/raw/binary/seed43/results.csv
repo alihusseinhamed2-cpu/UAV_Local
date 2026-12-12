@@ -1,0 +1,8 @@
+dataset,condition,task,seed,model,group,n_features,n_params,train_time_s,val_f1_macro,accuracy,precision_macro,recall_macro,f1_macro,precision_weighted,recall_weighted,f1_weighted,mcc,kappa,roc_auc,detection_rate,false_alarm_rate
+ISOT-Drone,raw,binary,43,LR,ML,54,,0.08,0.9995577959563678,0.999961962723469,0.9999775694226369,0.9998750000000001,0.9999262766462708,0.9999619644298651,0.999961962723469,0.9999619607724506,0.999852564161618,0.999852553292955,0.9999999551368327,1.0,0.00025
+ISOT-Drone,raw,binary,43,DT,ML,54,,0.2,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0
+ISOT-Drone,raw,binary,43,RF,ML,54,,0.71,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0
+ISOT-Drone,raw,binary,43,XGBoost,ML,54,,0.3,0.9998525381648224,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0
+ISOT-Drone,raw,binary,43,LightGBM,ML,54,,0.66,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0
+ISOT-Drone,raw,binary,43,DNN,DL,54,56130.0,10.01,0.9998525986521226,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0
+ISOT-Drone,raw,binary,43,CNN-BiGRU-Att,DL,54,133250.0,16.13,0.9998525381648224,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0

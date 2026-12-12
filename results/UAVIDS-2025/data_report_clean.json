@@ -1,0 +1,67 @@
+{
+  "dataset": "UAVIDS-2025",
+  "files": [
+    "UAVIDS-2025.csv"
+  ],
+  "mode": "clean",
+  "rows_raw": 122171,
+  "cols_raw": 23,
+  "dropped_columns": {
+    "Protocol": "identifier/time/leakage (dataset spec)",
+    "DstAddr": "identifier/time/leakage (dataset spec)",
+    "FlowID": "identifier/time/leakage (dataset spec)",
+    "SrcAddr": "identifier/time/leakage (dataset spec)"
+  },
+  "rows_missing_label": 0,
+  "features_after_cleaning": [
+    "FlowDuration/s",
+    "SrcPort",
+    "DstPort",
+    "TxPackets",
+    "RxPackets",
+    "LostPackets",
+    "TxBytes",
+    "RxBytes",
+    "TxPacketRate/s",
+    "RxPacketRate/s",
+    "TxByteRate/s",
+    "RxByteRate/s",
+    "MeanDelay/s",
+    "MeanJitter/s",
+    "Throughput/Kbps",
+    "MeanPacketSize",
+    "PacketDropRate",
+    "AverageHopCount"
+  ],
+  "n_features_after_cleaning": 18,
+  "rows_before_dedup": 122171,
+  "exact_duplicates_removed": 8219,
+  "conflicting_rows_removed": 0,
+  "rows_after_dedup": 113952,
+  "max_per_class": 20000,
+  "rows_after_cap": 91776,
+  "class_distribution_train": {
+    "Normal": 14000,
+    "Sybil": 14000,
+    "Wormhole": 14000,
+    "Blackhole": 14000,
+    "Flooding": 8242
+  },
+  "n_train": 64242,
+  "class_distribution_val": {
+    "Normal": 2000,
+    "Blackhole": 2000,
+    "Wormhole": 2000,
+    "Sybil": 2000,
+    "Flooding": 1178
+  },
+  "n_val": 9178,
+  "class_distribution_test": {
+    "Sybil": 4000,
+    "Blackhole": 4000,
+    "Wormhole": 4000,
+    "Normal": 4000,
+    "Flooding": 2356
+  },
+  "n_test": 18356
+}

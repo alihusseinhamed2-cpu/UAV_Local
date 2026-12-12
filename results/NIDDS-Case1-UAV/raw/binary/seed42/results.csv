@@ -1,0 +1,8 @@
+dataset,condition,task,seed,model,group,n_features,n_params,train_time_s,val_f1_macro,accuracy,precision_macro,recall_macro,f1_macro,precision_weighted,recall_weighted,f1_weighted,mcc,kappa,roc_auc,detection_rate,false_alarm_rate
+NIDDS-Case1-UAV,raw,binary,42,LR,ML,42,,0.11,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0
+NIDDS-Case1-UAV,raw,binary,42,DT,ML,42,,0.1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0
+NIDDS-Case1-UAV,raw,binary,42,RF,ML,42,,1.2,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0
+NIDDS-Case1-UAV,raw,binary,42,XGBoost,ML,42,,0.4,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0
+NIDDS-Case1-UAV,raw,binary,42,LightGBM,ML,42,,1.26,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0
+NIDDS-Case1-UAV,raw,binary,42,DNN,DL,42,53058.0,13.69,1.0,0.9999759632718794,0.9998607630186578,0.9999868466051087,0.9999237950305578,0.9999759699654823,0.9999759632718794,0.9999759647874289,0.9998476016740198,0.9998475900613949,1.0,0.9999736932102176,0.0
+NIDDS-Case1-UAV,raw,binary,42,CNN-BiGRU-Att,DL,42,133250.0,21.92,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0

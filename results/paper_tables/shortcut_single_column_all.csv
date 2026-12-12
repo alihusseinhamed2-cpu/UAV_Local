@@ -1,0 +1,43 @@
+dataset,column,reason,test_accuracy,test_f1_macro
+ISOT-Drone,ts,identifier/time/leakage (dataset spec),1.0,1.0
+ISOT-Drone,average_duration,identifier/time/leakage (dataset spec),0.999961962723469,0.9999163528587512
+ISOT-Drone,min_duration,identifier/time/leakage (dataset spec),0.999961962723469,0.9999163528587512
+ISOT-Drone,max_duration,identifier/time/leakage (dataset spec),0.999961962723469,0.9999163528587512
+ISOT-Drone,flow_idle_time,identifier/time/leakage (dataset spec),0.5618486116394066,0.5600757876754923
+ISOT-Drone,sum_duration,identifier/time/leakage (dataset spec),0.4351084062381133,0.4120301668529316
+ISOT-Drone,flow_active_time,identifier/time/leakage (dataset spec),0.3359452263217953,0.2622778457789463
+NIDDS-Case1-UAV,frame.time_relative,packet time/counter/address field,1.0,1.0
+NIDDS-Case1-UAV,frame.time_delta_displayed,packet time/counter/address field,0.4337531849430316,0.4038372569300121
+NIDDS-Case1-UAV,frame.time_epoch,packet time/counter/address field,0.4337531849430316,0.4038372569300121
+NIDDS-Case1-UAV,wlan_radio.start_tsf,packet time/counter/address field,0.3699341377818374,0.338774213091433
+NIDDS-Case1-UAV,ip.proto,ip_address_identifier (99% IP strings),0.3782750829287054,0.2886659250336885
+NIDDS-Case1-UAV,ip.ttl,ip_address_identifier (99% IP strings),0.3792365751646555,0.2885033426029094
+NIDDS-Case1-UAV,wlan_radio.timestamp,packet time/counter/address field,0.309961059564444,0.2430786358178558
+NIDDS-Case1-UAV,frame.number,packet time/counter/address field,0.2769818758713523,0.2359760973960761
+NIDDS-Case1-UAV,radiotap.mactime,packet time/counter/address field,0.307701552809961,0.2348203000853548
+NIDDS-Case1-UAV,ip.src,packet time/counter/address field,0.2805153598384693,0.1739434701063969
+NIDDS-Case1-UAV,wlan.seq,packet time/counter/address field,0.2393154175280034,0.1640806372066413
+NIDDS-Case1-UAV,radiotap.present.tsft,packet time/counter/address field,0.2382337387625595,0.1324894989097111
+NIDDS-Case1-UAV,ip.dst,packet time/counter/address field,0.1953511850391808,0.1202760136363027
+NIDDS-Case1-UAV,tcp.ack,packet time/counter/address field,0.1482861400894188,0.1148597274937135
+NIDDS-Case1-UAV,wlan.bssid,packet time/counter/address field,0.1649439930772559,0.0947996300681009
+NIDDS-Case1-UAV,radiotap.timestamp.ts,packet time/counter/address field,0.1872746502571991,0.0598060402761763
+NIDDS-Case2-AP,frame.time_relative,packet time/counter/address field,0.907374018274608,0.9098985208605213
+NIDDS-Case2-AP,frame.time_epoch,packet time/counter/address field,0.490908535280995,0.4471715410619902
+NIDDS-Case2-AP,frame.time_delta_displayed,packet time/counter/address field,0.3901231549674541,0.3685116440032872
+NIDDS-Case2-AP,radiotap.rxflags,unix-epoch timestamp values,0.3129908626959631,0.3375137658888236
+NIDDS-Case2-AP,wlan.seq,packet time/counter/address field,0.4242276074932005,0.2971909278622128
+NIDDS-Case2-AP,frame.number,packet time/counter/address field,0.3866393668062219,0.2789978068354264
+NIDDS-Case2-AP,ip.proto,ip_address_identifier (100% IP strings),0.3528405097332152,0.2776741553253182
+NIDDS-Case2-AP,data.len,ip_address_identifier (36% IP strings),0.2674571402377532,0.2667788940168783
+NIDDS-Case2-AP,ip.ttl,ip_address_identifier (96% IP strings),0.4065030712343,0.251372340312121
+NIDDS-Case2-AP,wlan_radio.end_tsf,packet time/counter/address field,0.3615499801362956,0.1952038522038387
+NIDDS-Case2-AP,radiotap.mactime,packet time/counter/address field,0.2199370473367356,0.1525262094810422
+NIDDS-Case2-AP,ip.dst,packet time/counter/address field,0.2438651712862512,0.1124594386604179
+NIDDS-Case2-AP,ip.src,packet time/counter/address field,0.2459432203648809,0.0800019266150551
+NIDDS-Case2-AP,radiotap.present.tsft,packet time/counter/address field,0.1281056137884668,0.0353472360402296
+NIDDS-Case2-AP,radiotap.timestamp.ts,packet time/counter/address field,0.122421538367509,0.0200968535969226
+UAVIDS-2025,FlowID,identifier/time/leakage (dataset spec),0.9342224004812996,0.9343996569424976
+UAVIDS-2025,SrcAddr,identifier/time/leakage (dataset spec),0.6024265516895618,0.5885890400314879
+UAVIDS-2025,DstAddr,identifier/time/leakage (dataset spec),0.2860222601022761,0.2689772116561368
+UNSW-NB15,id,identifier/time/leakage (dataset spec),0.293385317980858,0.0864976853289404

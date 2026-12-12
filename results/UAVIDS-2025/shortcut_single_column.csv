@@ -1,0 +1,4 @@
+dataset,column,reason,test_accuracy,test_f1_macro
+UAVIDS-2025,FlowID,identifier/time/leakage (dataset spec),0.9342224004812996,0.9343996569424975
+UAVIDS-2025,SrcAddr,identifier/time/leakage (dataset spec),0.6024265516895618,0.5885890400314879
+UAVIDS-2025,DstAddr,identifier/time/leakage (dataset spec),0.28602226010227616,0.2689772116561368

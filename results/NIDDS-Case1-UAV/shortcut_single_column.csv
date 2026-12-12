@@ -1,0 +1,17 @@
+dataset,column,reason,test_accuracy,test_f1_macro
+NIDDS-Case1-UAV,frame.time_relative,packet time/counter/address field,1.0,1.0
+NIDDS-Case1-UAV,frame.time_delta_displayed,packet time/counter/address field,0.4337531849430316,0.4038372569300121
+NIDDS-Case1-UAV,frame.time_epoch,packet time/counter/address field,0.4337531849430316,0.4038372569300121
+NIDDS-Case1-UAV,wlan_radio.start_tsf,packet time/counter/address field,0.3699341377818374,0.338774213091433
+NIDDS-Case1-UAV,ip.proto,ip_address_identifier (99% IP strings),0.3782750829287054,0.28866592503368854
+NIDDS-Case1-UAV,ip.ttl,ip_address_identifier (99% IP strings),0.37923657516465553,0.2885033426029094
+NIDDS-Case1-UAV,wlan_radio.timestamp,packet time/counter/address field,0.30996105956444403,0.24307863581785583
+NIDDS-Case1-UAV,frame.number,packet time/counter/address field,0.2769818758713523,0.23597609739607617
+NIDDS-Case1-UAV,radiotap.mactime,packet time/counter/address field,0.30770155280996103,0.23482030008535484
+NIDDS-Case1-UAV,ip.src,packet time/counter/address field,0.2805153598384693,0.1739434701063969
+NIDDS-Case1-UAV,wlan.seq,packet time/counter/address field,0.23931541752800345,0.16408063720664132
+NIDDS-Case1-UAV,radiotap.present.tsft,packet time/counter/address field,0.2382337387625595,0.1324894989097111
+NIDDS-Case1-UAV,ip.dst,packet time/counter/address field,0.1953511850391808,0.12027601363630276
+NIDDS-Case1-UAV,tcp.ack,packet time/counter/address field,0.1482861400894188,0.11485972749371355
+NIDDS-Case1-UAV,wlan.bssid,packet time/counter/address field,0.1649439930772559,0.09479963006810094
+NIDDS-Case1-UAV,radiotap.timestamp.ts,packet time/counter/address field,0.18727465025719917,0.059806040276176343
