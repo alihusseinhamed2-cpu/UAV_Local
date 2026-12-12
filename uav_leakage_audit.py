@@ -29,8 +29,10 @@ except ImportError:
 print("torch", torch.__version__, "| CUDA:", torch.cuda.is_available())
 
 
-# Folder that contains the dataset sub-folders (searched recursively).
-DEFAULT_ROOT = os.environ.get("UAV_DATA_ROOT", "data")   # folder that holds the four dataset folders (see README)
+# Folder that contains the four dataset folders. Leave it empty ("") to search automatically:
+# the notebook's folder, ./data, ./datasets, the parent folder, two levels below the notebook and its sibling folders.
+# It can also be set from outside with the environment variable UAV_DATA_ROOT.
+DEFAULT_ROOT = os.environ.get("UAV_DATA_ROOT", "")
 
 # Fixed seed for data sampling / splitting, so every model and every training
 # seed is evaluated on exactly the same train / val / test rows.
@@ -166,24 +168,61 @@ def _to_local_path(p):
 
 
 def resolve_root(root, log=print):
-    """Find the folder that contains the four dataset folders."""
+    """Find the folder that contains the dataset folders, on any computer.
+
+    Order: the given root (if any), UAV_DATA_ROOT, the working folder, ./data, ./datasets,
+    the parent folder (and its data / datasets), up to two levels below the working folder, then the sibling
+    folders of the working folder (e.g. data in ...\\2 and notebook in ...\\3).
+    The folder with the most dataset folders wins."""
     names = {_norm_name(f) for f, _ in DATA_FOLDERS.values()}
+    cwd = os.getcwd()
     cands = []
-    for c in (_to_local_path(root), os.getcwd(), os.path.dirname(os.getcwd())):
-        if c and c not in cands:
-            cands.append(c)
-    for c in cands:
-        if not os.path.isdir(c):
-            log(f"[root] {c}  -> does not exist (python sees cwd = {os.getcwd()})")
-            continue
-        subs = [d for d in os.listdir(c) if os.path.isdir(os.path.join(c, d))]
-        hit = [d for d in subs if _norm_name(d) in names]
-        log(f"[root] {c}  -> dataset folders found: {hit}")
-        if hit:
-            return c
-    log("!! the four dataset folders were not found. Set DEFAULT_ROOT to the folder that contains "
-        "UNSW-NB15, UAV-NIDDS, UAVIDS-2025 and 'UAV-XAI-Forensics Drone Master Dataset'.")
-    return root
+    for c in (root, os.environ.get("UAV_DATA_ROOT", ""), cwd, os.path.join(cwd, "data"), os.path.join(cwd, "datasets"),
+              os.path.dirname(cwd), os.path.join(os.path.dirname(cwd), "data"),
+              os.path.join(os.path.dirname(cwd), "datasets")):
+        if c:
+            c = os.path.abspath(_to_local_path(os.path.expanduser(str(c))))
+            if c not in cands:
+                cands.append(c)
+    skip = {"results_scopus", "results_leakage", "checkpoints", ".git", "__pycache__", ".ipynb_checkpoints"}
+    for base in (cwd,):
+        for d1 in sorted(os.listdir(base)) if os.path.isdir(base) else []:
+            p1 = os.path.join(base, d1)
+            if not os.path.isdir(p1) or d1 in skip or d1.startswith("."):
+                continue
+            cands.append(p1)
+            for d2 in sorted(os.listdir(p1)):
+                p2 = os.path.join(p1, d2)
+                if os.path.isdir(p2) and d2 not in skip and not d2.startswith("."):
+                    cands.append(p2)
+    parent = os.path.dirname(cwd)                   # sibling folders of the notebook folder
+    try:
+        for d1 in sorted(os.listdir(parent)):
+            p1 = os.path.join(parent, d1)
+            if os.path.isdir(p1) and d1 not in skip and not d1.startswith(".") and p1 != cwd:
+                cands.append(p1)
+    except OSError:
+        pass
+
+    def hits(c):
+        try:
+            return [d for d in os.listdir(c) if os.path.isdir(os.path.join(c, d)) and _norm_name(d) in names]
+        except OSError:
+            return []
+
+    best, best_hit = None, []
+    for c in dict.fromkeys(cands):
+        h = hits(c)
+        if len(h) > len(best_hit):
+            best, best_hit = c, h
+        if len(h) == len(names):
+            break
+    if best:
+        log(f"[root] data folder: {best}  -> dataset folders found: {best_hit}")
+        return best
+    log(f"!! no dataset folders found (working folder = {cwd}). Put the folders UNSW-NB15, UAV-NIDDS, UAVIDS-2025 "
+        "and 'UAV-XAI-Forensics Drone Master Dataset' next to the notebook or in ./data, or set DEFAULT_ROOT.")
+    return root or cwd
 
 
 def _csvs(folder):

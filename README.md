@@ -48,9 +48,11 @@ data/
 └── UNSW-NB15/                                  # UNSW_NB15_training-set.csv and UNSW_NB15_testing-set.csv
 ```
 
-Folder names are matched case-insensitively and files are found recursively. If a file is not found automatically,
-give its path in the `paths` setting, e.g. `paths={"UAVIDS-2025": "/path/to/file.csv"}`. Set the data folder either by
-editing `DEFAULT_ROOT` in the notebook or with the environment variable `UAV_DATA_ROOT`.
+The code finds this folder by itself on any computer: it looks next to the notebook, in `./data`, in `./datasets`,
+in the parent folder and up to two levels below the notebook. To use another location, set `DEFAULT_ROOT` in the
+notebook or the environment variable `UAV_DATA_ROOT`. Folder names are matched case-insensitively and files are found
+recursively; if a file is still not found, give its path in the `paths` setting, e.g.
+`paths={"UAVIDS-2025": "/path/to/file.csv"}`.
 
 ## Running
 
@@ -72,6 +74,15 @@ A column is removed when it is a documented time / index / address field, a Wire
 a text column whose values are IPv4 addresses in more than 30% of rows, or a numeric column with more than half of its
 non-zero values in the Unix-time range (9×10^8 to 2.1×10^9). Two classes are merged when their identical feature
 vectors cover more than half of the smaller class; remaining conflicts are resolved by majority vote.
+
+## Integrity check
+
+`results/MANIFEST.csv` lists every result file with its size and SHA-256 hash, computed with LF line endings
+(as stored in this repository).
+
+## Licence
+
+Released under the MIT licence (see `LICENSE`).
 
 ## Citation
 
